@@ -428,7 +428,7 @@ You are free to use, modify, and distribute this project with attribution.
 | 📧 **Email** | [naveenprakashsk1905@gmail.com](mailto:naveenprakashsk1905@gmail.com) |
 | 🏫 **Institution** | KPR Institute of Engineering and Technology |
 | 🎓 **Department** | Artificial Intelligence and Data Science |
-| 📅 **Academic Year** | 2025–2026, Semester 4 |
+| 📅 **Academic Year** | 2025–2026, Semester 3 |
 | 🏆 **Event** | Innovescence 2026 |
 
 [![GitHub](https://img.shields.io/badge/GitHub-Naveen--Prakash--SK-181717?logo=github&logoColor=white)](https://github.com/Naveen-Prakash-SK/Nexora)
