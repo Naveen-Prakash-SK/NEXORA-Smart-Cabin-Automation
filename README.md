@@ -406,7 +406,7 @@ Nexora/
   </tr>
 </table>
 
-**Department:** Artificial Intelligence and Data Science | **Institution:** KPR Institute of Engineering and Technology | **Year:** 2025–2026, Semester 4
+**Department:** Artificial Intelligence and Data Science | **Institution:** KPR Institute of Engineering and Technology | **Year:** 2025–2026, Semester 3
 
 *Want to contribute? See [CONTRIBUTING.md](CONTRIBUTING.md).*
 
