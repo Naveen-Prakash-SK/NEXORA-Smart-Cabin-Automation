@@ -1,0 +1,26 @@
+﻿# 🔔 GitHub Notification Configuration
+
+# This file controls which users/teams are auto-requested for review
+# on specific file changes. Update usernames after publishing to GitHub.
+
+# Firmware reviews
+firmware/**:
+  - Naveen-Prakash-SK
+
+# Documentation reviews
+docs/**:
+  - Naveen-Prakash-SK
+*.md:
+  - Naveen-Prakash-SK
+
+# Hardware / wiring reviews
+hardware/**:
+  - Naveen-Prakash-SK
+WIRING.md:
+  - Naveen-Prakash-SK
+COMPONENTS.md:
+  - Naveen-Prakash-SK
+
+# CI/CD workflow reviews
+.github/**:
+  - Naveen-Prakash-SK

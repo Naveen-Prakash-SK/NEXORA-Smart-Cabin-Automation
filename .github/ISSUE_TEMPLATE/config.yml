@@ -1,0 +1,11 @@
+﻿blank_issues_enabled: false
+contact_links:
+  - name: 💬 General Discussion
+    url: https://github.com/Naveen-Prakash-SK/Nexora/discussions
+    about: Ask questions and share ideas in GitHub Discussions
+  - name: 📖 Documentation
+    url: https://github.com/Naveen-Prakash-SK/Nexora/wiki
+    about: Check the wiki for guides and FAQs
+  - name: 🔒 Security Vulnerability
+    url: https://github.com/Naveen-Prakash-SK/Nexora/security/advisories/new
+    about: Please report security vulnerabilities privately

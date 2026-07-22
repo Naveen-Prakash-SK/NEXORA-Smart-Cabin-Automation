@@ -1,0 +1,111 @@
+name: 🔍 Arduino Sketch Lint & Compile Check
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'firmware/**/*.ino'
+      - 'firmware/**/*.cpp'
+      - 'firmware/**/*.h'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'firmware/**/*.ino'
+      - 'firmware/**/*.cpp'
+      - 'firmware/**/*.h'
+
+jobs:
+  compile-main-controller:
+    name: Compile Main Controller (ESP32 DevKit v1)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@v1
+
+      - name: Install ESP32 board package
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls \
+            https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+
+      - name: Install required libraries
+        run: |
+          arduino-cli lib install "Adafruit BMP280 Library"
+          arduino-cli lib install "Adafruit Unified Sensor"
+
+      - name: Compile main_controller firmware
+        run: |
+          arduino-cli compile \
+            --fqbn esp32:esp32:esp32 \
+            --warnings default \
+            firmware/main_controller/main_controller.ino
+
+  compile-camera-controller:
+    name: Compile Camera Controller (ESP32-CAM)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@v1
+
+      - name: Install ESP32 board package
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls \
+            https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+
+      - name: Compile camera_controller firmware
+        run: |
+          arduino-cli compile \
+            --fqbn esp32:esp32:esp32cam \
+            --warnings default \
+            firmware/camera_controller/camera_controller.ino
+
+  lint-check:
+    name: Repository Lint Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for secrets in firmware files
+        run: |
+          echo "Checking for hardcoded WiFi credentials..."
+          # Fail if any .ino file contains what looks like a real SSID/password
+          if grep -rn --include="*.ino" 'ssid\s*=\s*"[^*"]' firmware/ | grep -v "YOUR_WIFI\|example\|SSID_HERE\|\*\*\*"; then
+            echo "❌ Possible hardcoded WiFi credentials found!"
+            exit 1
+          fi
+          echo "✅ No hardcoded credentials detected"
+
+      - name: Verify required files exist
+        run: |
+          files=(
+            "README.md"
+            "LICENSE"
+            ".gitignore"
+            "CONTRIBUTING.md"
+            "CHANGELOG.md"
+            "firmware/main_controller/main_controller.ino"
+            "firmware/main_controller/config.h"
+            "firmware/camera_controller/camera_controller.ino"
+          )
+          for f in "${files[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "❌ Required file missing: $f"
+              exit 1
+            fi
+          done
+          echo "✅ All required repository files present"

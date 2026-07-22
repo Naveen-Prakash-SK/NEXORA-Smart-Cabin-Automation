@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this project in your work, please cite it as below."
+type: software
+title: "Nexora — Smart Cabin Automation System"
+abstract: >
+  Nexora is an embedded IoT mini project for smart cabin automation using
+  dual ESP32 microcontrollers, computer-vision-based occupancy detection
+  (ESP32-CAM pixel-difference algorithm), BMP280 temperature sensing, HC-SR04
+  ultrasonic proximity detection, LDR ambient light sensing, and 2-relay
+  adaptive fan speed control. Developed for the Innovescence 2026 showcase
+  at KPR Institute of Engineering and Technology.
+authors:
+  - family-names: "SK"
+    given-names: "Naveen Prakash"
+    email: naveenprakashsk1905@gmail.com
+    affiliation: "KPR Institute of Engineering and Technology"
+  - family-names: "T"
+    given-names: "Kishore"
+    affiliation: "KPR Institute of Engineering and Technology"
+  - family-names: "L"
+    given-names: "Pranesh"
+    affiliation: "KPR Institute of Engineering and Technology"
+  - family-names: "V"
+    given-names: "Muralidharan"
+    affiliation: "KPR Institute of Engineering and Technology"
+repository-code: "https://github.com/Naveen-Prakash-SK/Nexora"
+license: MIT
+version: "1.0.0"
+date-released: "2026-07-22"
+keywords:
+  - ESP32
+  - ESP32-CAM
+  - IoT
+  - smart cabin
+  - automation
+  - occupancy detection
+  - embedded systems
+  - Arduino
+  - BMP280
+  - HC-SR04
+  - relay control
+  - computer vision
+  - energy efficiency
+  - Innovescence 2026

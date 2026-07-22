@@ -1,0 +1,29 @@
+name: 📋 Update CHANGELOG on Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  tag-release:
+    name: Tag Release in CHANGELOG
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify CHANGELOG contains release version
+        run: |
+          VERSION="${{ github.event.release.tag_name }}"
+          if grep -q "$VERSION" CHANGELOG.md; then
+            echo "✅ CHANGELOG contains version $VERSION"
+          else
+            echo "⚠️  Warning: CHANGELOG.md does not mention $VERSION"
+            echo "Please update CHANGELOG.md for this release."
+          fi

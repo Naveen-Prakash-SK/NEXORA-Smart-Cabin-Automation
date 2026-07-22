@@ -1,0 +1,121 @@
+# ============================================================
+#  .gitignore for Arduino IDE + ESP32 + VS Code Projects
+# ============================================================
+
+# ─── Arduino IDE ───────────────────────────────────────────
+# Compiled output
+*.hex
+*.elf
+*.bin
+*.map
+
+# Arduino build cache
+build/
+.build/
+**/build/
+
+# Arduino IDE temp files
+*.bak
+*.tmp
+
+# Arduino libraries (local copies — use library manager instead)
+# libraries/   ← uncomment if you do NOT want to track local libs
+
+# Arduino IDE 2.x cache
+.arduino15/
+
+# ─── ESP32 / PlatformIO ────────────────────────────────────
+.pio/
+.pioenvs/
+.piolibdeps/
+pioenvs/
+.pio/build/
+.pio/libdeps/
+.pio/cache/
+
+# ESP-IDF build output
+sdkconfig.old
+sdkconfig
+build/
+dist/
+
+# ESP32 bootloader and partition binaries
+bootloader/
+partition_table/
+
+# ─── VS Code ───────────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+*.code-workspace
+
+# ─── Operating System ──────────────────────────────────────
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+
+# ─── Sensitive / Secrets ───────────────────────────────────
+secrets.h
+config_private.h
+credentials.h
+*.env
+.env
+.env.*
+wifi_credentials.*
+
+# ─── Python (if any scripting tools used) ──────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+*.egg-info/
+dist/
+*.egg
+
+# ─── Node.js (if any web dashboard) ────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Logs and Databases ────────────────────────────────────
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# ─── Compiled and packaged files ───────────────────────────
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ─── Documentation Build Artifacts ────────────────────────
+docs/_build/
+site/
+
+# ─── Miscellaneous ─────────────────────────────────────────
+*.swp
+*.swo
+.idea/
+*.iml
